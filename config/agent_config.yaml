@@ -1,0 +1,20 @@
+agent:
+  name: "AutoDS-Agent"
+  mode: "autonomous"
+  max_runtime_minutes: 10
+
+planning:
+  exploration_strategy: "balanced"
+  allowed_models:
+    - logistic_regression
+    - random_forest
+    - xgboost
+  max_trials: 20
+
+resources:
+  cpu_limit: 4
+  memory_limit_mb: 4096
+
+output:
+  save_reports: true
+  save_models: true
