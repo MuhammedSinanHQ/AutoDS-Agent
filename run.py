@@ -8,4 +8,8 @@ def load_config():
 if __name__ == "__main__":
     config = load_config()
     agent = AutonomousAgent(config=config)
-    print("AutoDS Agent initialized successfully.")
+
+    try:
+        agent.run("data/raw/sample.csv")
+    except Exception as e:
+        print(f"[Agent Error] {e}")

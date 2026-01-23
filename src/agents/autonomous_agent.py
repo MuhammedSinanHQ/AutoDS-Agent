@@ -1,7 +1,11 @@
+from src.tools.eda_tool import EDATool
+from src.utils.validators import validate_dataset
+
+
 class AutonomousAgent:
     """
     Central control loop for AutoDS Agent.
-    This class owns the Observe → Plan → Execute → Reflect cycle.
+    Observe → Plan → Execute → Reflect
     """
 
     def __init__(self, config: dict):
@@ -9,22 +13,80 @@ class AutonomousAgent:
         self.memory = []
         self.state = {}
 
-    def observe(self, input_path: str):
-        raise NotImplementedError("observe() not implemented")
+    # -------------------------
+    # OBSERVE
+    # -------------------------
+    def observe(self, input_path: str) -> dict:
+        print("[Agent] Observing dataset...")
 
-    def plan(self, observation):
-        raise NotImplementedError("plan() not implemented")
+        eda_tool = EDATool()
+        observation = eda_tool.run(input_path)
 
-    def execute(self, plan):
-        raise NotImplementedError("execute() not implemented")
+        validate_dataset(observation)
 
-    def reflect(self, result):
-        raise NotImplementedError("reflect() not implemented")
+        self.memory.append({
+            "stage": "observation",
+            "data": observation
+        })
 
+        return observation
+
+    # -------------------------
+    # PLAN (placeholder for Step 3)
+    # -------------------------
+    def plan(self, observation: dict) -> dict:
+        print("[Agent] Planning (placeholder)...")
+
+        plan = {
+            "status": "planning_not_implemented_yet",
+            "observation_summary": {
+                "rows": observation["n_rows"],
+                "cols": observation["n_cols"]
+            }
+        }
+
+        self.memory.append({
+            "stage": "plan",
+            "data": plan
+        })
+
+        return plan
+
+    # -------------------------
+    # EXECUTE (placeholder)
+    # -------------------------
+    def execute(self, plan: dict):
+        print("[Agent] Executing (placeholder)...")
+
+        result = {
+            "status": "execution_not_implemented_yet",
+            "plan_received": plan
+        }
+
+        self.memory.append({
+            "stage": "execute",
+            "data": result
+        })
+
+        return result
+
+    # -------------------------
+    # REFLECT (placeholder)
+    # -------------------------
+    def reflect(self, result: dict):
+        print("[Agent] Reflecting (placeholder)...")
+
+        self.memory.append({
+            "stage": "reflect",
+            "data": {
+                "result_status": result.get("status", "unknown")
+            }
+        })
+
+    # -------------------------
+    # MAIN LOOP
+    # -------------------------
     def run(self, input_path: str):
-        """
-        Single end-to-end autonomous run
-        """
         observation = self.observe(input_path)
         plan = self.plan(observation)
         result = self.execute(plan)
