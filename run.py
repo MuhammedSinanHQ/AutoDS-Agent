@@ -1,3 +1,4 @@
+# run.py
 import yaml
 from src.agents.autonomous_agent import AutonomousAgent
 
@@ -10,6 +11,6 @@ if __name__ == "__main__":
     agent = AutonomousAgent(config=config)
 
     try:
-        agent.run("data/raw/sample.csv")
+        agent.run("data/raw/demo_regression.csv")
     except Exception as e:
         print(f"[Agent Error] {e}")
